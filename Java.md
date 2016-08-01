@@ -1,4 +1,4 @@
-## Javaparser parse Java syntax tree, helpful when refactor
+## JavaParser parse Java syntax tree, helpful when refactor
 
 <pre>
 CompilationUnit cu = JavaParser.parse(new File(path), "UTF-8");
