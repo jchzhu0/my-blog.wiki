@@ -1,1 +1,2 @@
-I am a footer.
+<div align="center"> jchzhu0@gmail.com </div>
+
