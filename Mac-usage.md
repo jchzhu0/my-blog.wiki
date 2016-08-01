@@ -10,3 +10,5 @@ bower install # https://bower.io/
 ## Wondershare Filmora, video editor
 
 ## MiniUsage, network, process, mem, CPU monitor
+
+## Nomachine, remote desktop
