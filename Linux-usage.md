@@ -1,3 +1,17 @@
+## Shell
+<pre>
+#!/bin/bash
+set -e
+set -v
+ps -aux | grep Server | awk -F" " '{print $2}' | xargs kill -9 
+ssh -L 8888:my.server.com:3306 -Nf
+
+in=$1
+dir=${in%/*}
+file=${in##*/}
+find $dir -name $file | xargs sed -i "s/text A/text B/g"
+</pre>
+
 ## Chinese
 
 Chinese font: 
