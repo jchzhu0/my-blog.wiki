@@ -86,3 +86,21 @@ public interface IProcess<K> {
         return false;
     }
 </pre>
+
+
+## XML
+<pre>
+       try {
+            Element root = new SAXReader().read(.class.getResourceAsStream("l.xml"))
+                    .getRootElement();
+
+            @SuppressWarnings("unchecked")
+            Iterator<Element> iter = root.elementIterator();
+            while (iter.hasNext()) {
+                Element elem = iter.next();
+                SQL_TEMPLATE.put(elem.attributeValue("id"), elem.getTextTrim());
+            }
+        } catch (DocumentException e) {
+            log.error(" error!");
+        }
+</pre>
