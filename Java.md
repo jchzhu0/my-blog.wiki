@@ -104,3 +104,39 @@ public interface IProcess<K> {
             log.error(" error!");
         }
 </pre>
+
+
+## EXCEL
+<pre>
+try {
+            HSSFWorkbook workbook = new HSSFWorkbook(.class
+                    .getResourceAsStream("template.xls"));
+            HSSFSheet detailSheet = workbook.getSheet("detail");
+            HSSFSheet summarySheet = workbook.getSheet("summary");
+            if (detailSheet == null || summarySheet == null) {
+                log.error("No detail");
+            }
+            
+            // hyper link style
+            HSSFCellStyle hyperLinkStyle = workbook.createCellStyle();
+            HSSFFont hyperCellFont = workbook.createFont();
+            hyperCellFont.setUnderline((byte) 1);
+            hyperCellFont.setColor(HSSFColor.BLUE.index);
+            hyperLinkStyle.setFont(hyperCellFont);
+            
+            HSSFRow row = sheet.createRow(rowCount++);
+            int cellCount = 0;
+            row.createCell(cellCount++).setCellValue(updateDateString);
+
+            HSSFCell backfillLink = row.createCell(cellCount++);
+            backfillLink.setCellType(HSSFCell.CELL_TYPE_FORMULA);
+            backfillLink.setCellFormula(String.format("HYPERLINK(\"%s\",\"%d\")", retail.getLink(),
+                        retail.getId()));
+            backfillLink.setCellStyle(hyperLinkStyle);
+
+            // write to tmp file
+            reportTmpStream = new FileOutputStream(reportTmpPath);
+            workbook.write(reportTmpStream);
+            reportTmpStream.flush();
+            reportTmpStream.close();
+</pre>
