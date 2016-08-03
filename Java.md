@@ -140,3 +140,36 @@ try {
             reportTmpStream.flush();
             reportTmpStream.close();
 </pre>
+
+
+## ThreadPool
+<pre>
+        final ExecutorService pool = Executors.newFixedThreadPool(threadSize);
+        final int[] counts = { 0, list.size() };// [processed job #, total job #]
+
+        try {
+            for (final T t : list) {
+
+                pool.execute(new Runnable() {
+                    @Override
+                    public void run() {
+                        process.process(t);
+                        int tmp = (++counts[0]);
+                        log.info(String.format("Processed %d jobs for %s, %.2f%", tmp, jobName, (tmp * 100.) / counts[1]));
+                    }
+                });
+            }
+        } finally {
+            pool.shutdown();
+            log.info("Thread pool shut down for job " + jobName);
+        }
+
+        if (wait) {
+            try {
+                pool.awaitTermination(Long.MAX_VALUE, TimeUnit.NANOSECONDS);
+                log.info("Thread pool terminate for job " + jobName);
+            } catch (InterruptedException e) {
+                log.error("Thread pool terminate error for job " + jobName, e);
+            }
+        }
+</pre>
