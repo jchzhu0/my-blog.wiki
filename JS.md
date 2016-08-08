@@ -1,4 +1,6 @@
 ===Bar chart===
+
+<pre>
 var options ={
       segmentStrokeWidth:1,
       animation: false,
@@ -48,3 +50,5 @@ var options ={
       $("#sample_form").submit();
     });
 <canvas id="bar_chart" width="800" height="400"></canvas>
+
+</pre>
