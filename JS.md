@@ -49,6 +49,6 @@ var options ={
       $("#sample_count").attr("value", $("#sample_count_tmp").val());
       $("#sample_form").submit();
     });
-<canvas id="bar_chart" width="800" height="400"></canvas>
+&lt;canvas id="bar_chart" width="800" height="400"></canvas>
 
 </pre>
