@@ -10,7 +10,7 @@ var options ={
     };
     
     var data = {
-      labels : <%= raw @label %>,
+      labels : &lt;%= raw @label %>,
       datasets : [
         
         {
