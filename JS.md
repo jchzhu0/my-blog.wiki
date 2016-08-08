@@ -51,4 +51,11 @@ var options ={
     });
 &lt;canvas id="bar_chart" width="800" height="400">&lt;/canvas>
 
+&lt;!--sample form-->
+&lt;div class="row">
+  &lt;%= form_tag sample_list_path, :id => "sample_form", :remote => true, :method => 'post' do %>
+  &lt;%= hidden_field_tag "sample_x"%>
+  &lt;%= hidden_field_tag "sample_y"%>
+  &lt;% end %>
+&lt;/div>
 </pre>
