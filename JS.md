@@ -16,7 +16,7 @@ var options ={
         {
           fillColor : "rgba(151,187,205,0.5)",
           strokeColor : "rgba(151,187,205,1)",
-          data : <%= @distribution %>
+          data : &lt;%= @distribution %>
         }
       ]
     }   
@@ -49,6 +49,6 @@ var options ={
       $("#sample_count").attr("value", $("#sample_count_tmp").val());
       $("#sample_form").submit();
     });
-&lt;canvas id="bar_chart" width="800" height="400"></canvas>
+&lt;canvas id="bar_chart" width="800" height="400">&lt;/canvas>
 
 </pre>
