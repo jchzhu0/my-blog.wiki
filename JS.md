@@ -1,0 +1,50 @@
+===Bar chart===
+var options ={
+      segmentStrokeWidth:1,
+      animation: false,
+      scaleShowLabels: true,
+      showScale: true,
+      scaleShowLabels: true
+    };
+    
+    var data = {
+      labels : <%= raw @label %>,
+      datasets : [
+        
+        {
+          fillColor : "rgba(151,187,205,0.5)",
+          strokeColor : "rgba(151,187,205,1)",
+          data : <%= @distribution %>
+        }
+      ]
+    }   
+        
+    var ctx = $("#bar_chart").get(0).getContext("2d");
+    var myChart = new Chart(ctx).Bar(data, options);
+
+ // click on distribution btn
+  $(document).on('click', '#distribution_btn', function() {
+      $('body').addClass('loading');
+      
+      // clear prev distribution
+      $("#bar_chart").replaceWith('<canvas id="bar_chart" width="800" height="400"></canvas>');
+      $("#sample_list").html('');
+    
+    
+      $('#distribution_form').submit();
+    });
+    
+  // sample when click distribution bar
+  $(document).on('click', '#bar_chart', function(evt){
+      var activeBars = myChart.getBarsAtEvent(evt);
+      if(activeBars[0] == undefined){return;}
+           
+      $('body').addClass('loading');       
+      
+      var range=activeBars[0].label.split("-");
+      $("#sample_x").attr("value", range[0]);
+      $("#sample_y").attr("value", range[1]);
+      $("#sample_count").attr("value", $("#sample_count_tmp").val());
+      $("#sample_form").submit();
+    });
+<canvas id="bar_chart" width="800" height="400"></canvas>
