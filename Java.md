@@ -1,4 +1,5 @@
 ## Executors.newFixedThreadPool
+<pre>
 public static <T> void batchExecute(String jobName, final int threadSize, List<T> list, final IProcess<T> process, boolean wait) {
          final ExecutorService pool = Executors.newFixedThreadPool(threadSize);
          final int[] counts = { 0, list.size() };// [processed job #, total job #]
@@ -30,6 +31,7 @@ public static <T> void batchExecute(String jobName, final int threadSize, List<T
          }
  
      }
+</pre>
 
 ## JavaParser parse Java syntax tree, helpful when refactor
 
