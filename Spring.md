@@ -9,3 +9,6 @@ Spring boot + Mybatis + multiple database
 
 https://my.oschina.net/angerbaby/blog/715281
 
+Spring boot + Micro service
+
+http://www.infoq.com/cn/articles/microframeworks1-spring-boot/
