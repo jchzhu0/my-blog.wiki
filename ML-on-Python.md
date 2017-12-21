@@ -12,7 +12,7 @@ https://bootstrap.pypa.io/get-pip.py
 创建C:\Users\your_account\pip\pip.ini
 `
 [global]
-index-url = http://rnd-mirrors.huawei.com/pypi/simple/
+index-url = http://xxx/pypi/simple/
 
 [install]
 trusted-host=rnd-mirrors.huawei.com
