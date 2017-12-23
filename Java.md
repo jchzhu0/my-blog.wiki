@@ -208,3 +208,43 @@ try {
             }
         }
 </pre>
+
+
+
+
+	public static HttpEntity<byte[]> export(String tmpFilePath, String showName)
+	    {
+	        log.info("tmpFilePath {}", tmpFilePath);
+	        InputStream fileStream = null;
+	        byte[] document = new byte[0];
+	        try
+	        {
+	            fileStream = new FileInputStream(tmpFilePath);
+	            document = IOUtils.toByteArray(fileStream);
+	        }
+	        catch (IOException e)
+	        {
+	            log.error(e);
+	        }
+	        finally
+	        {
+	            if (fileStream != null)
+	            {
+	                try
+	                {
+	                    fileStream.close();
+	                }
+	                catch (IOException e)
+	                {
+	                    log.error(e);
+	                }
+	            }
+	        }
+	        
+	        HttpHeaders header = new HttpHeaders();
+	        header.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+	        header.set(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=" + showName);
+	        header.setContentLength(document.length);
+	        
+	        return new HttpEntity<byte[]>(document, header);
+	    }
