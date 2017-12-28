@@ -32,6 +32,27 @@ public static <T> void batchExecute(String jobName, final int threadSize, List<T
  
      }
 </pre>
+    public static <T> T timerExecute(String jobName, Callable<T> call, long waitMilliSeconds)
+            throws InterruptedException, ExecutionException
+        {
+            ExecutorService executor = Executors.newSingleThreadExecutor();
+            Future<T> future = executor.submit(call);
+            T val = null;
+            try
+            {
+                log.info("Started.." + jobName);
+                val = future.get(waitMilliSeconds, TimeUnit.MILLISECONDS);
+                log.info("Finished " + jobName);
+            }
+            catch (TimeoutException e)
+            {
+                future.cancel(true);
+                log.warn("Terminated " + jobName);
+            }
+            executor.shutdownNow();
+            
+            return val;
+        }
 
 ## JavaParser parse Java syntax tree, helpful when refactor
 
